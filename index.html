@@ -1,0 +1,57 @@
+<html>
+<head>
+    <title>Birthday App</title>
+    <style>
+        *{font-size:50px; text-align:center; margin:auto; font-family:calibri;}
+        body{background-color:lavender;}
+	.btn{border-radius:30px;  }
+    </style>
+</head>
+
+<body>
+<br/>
+<h1>Birthday App</h1>
+<br/>
+
+<form onsubmit="operation()">
+    <input type="submit" value="Add"    class="btn"/>
+    <input type="submit" value="Remove"   class="btn"/>
+    <input type="submit" value="Show"    class="btn"/>
+</form>
+
+<h2 id="msg"></h2>
+
+<script>
+    let friends = ["Sagar", "Kamal"];
+
+    function operation() {
+        event.preventDefault();
+        let action = document.activeElement.value;
+        let msg = document.getElementById("msg");
+
+        if (action === "Add") {
+            let n = prompt("Enter the name to add");
+            if (n && n.trim() !== "") {
+                friends.push(n.trim());
+            }
+        }
+
+        else if (action === "Remove") {
+            let n = prompt("Enter name to remove");
+            if (n && n.trim() !== "") {
+                let pos = friends.indexOf(n.trim());
+                if (pos === -1)
+                    alert(n + " not found");
+                else
+                    friends.splice(pos, 1);
+            }
+        }
+
+        else if (action === "Show") {
+            msg.innerHTML = friends;
+        }
+    }
+</script>
+
+</body>
+</html>
